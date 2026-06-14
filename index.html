@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Finlearn - Acceso</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 2rem;
+            padding: 2rem;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 25px 40px rgba(0, 0, 0, 0.2);
+        }
+        h1 {
+            text-align: center;
+            color: #1e293b;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 0.5rem;
+            cursor: pointer;
+            color: #64748b;
+            font-weight: bold;
+        }
+        .tab.activo {
+            color: #8b5cf6;
+            border-bottom: 2px solid #8b5cf6;
+        }
+        .formulario {
+            display: none;
+        }
+        .formulario.activo {
+            display: block;
+        }
+        .campo {
+            position: relative;
+            margin-bottom: 1rem;
+        }
+        .campo input {
+            width: 100%;
+            padding: 0.8rem;
+            padding-right: 5rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 1rem;
+            font-size: 1rem;
+            background: white;
+        }
+        .campo input:focus {
+            outline: none;
+            border-color: #8b5cf6;
+        }
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #8b5cf6;
+            padding: 0.2rem 0.5rem;
+            border-radius: 0.5rem;
+        }
+        button[type="submit"] {
+            width: 100%;
+            padding: 0.8rem;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            border: none;
+            border-radius: 1rem;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        button[type="submit"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(99, 102, 241, 0.4);
+        }
+        .link {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+        }
+        .link a {
+            color: #8b5cf6;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .mensaje {
+            margin-top: 1rem;
+            text-align: center;
+            font-size: 0.85rem;
+            padding: 0.5rem;
+            border-radius: 1rem;
+        }
+        .error { background: #fee2e2; color: #dc2626; }
+        .exito { background: #dcfce7; color: #16a34a; }
+        @media (max-width: 480px) {
+            .card { padding: 1.2rem; }
+            h1 { font-size: 1.4rem; }
+                    .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #ef4444;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            opacity: 0;
+            transition: transform 0.3s, opacity 0.3s;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; pointer-events: auto; }
+        .toast.success { background: #10b981; }
+        .toast-close { background: rgba(255,255,255,0.2); border-radius: 30px; padding: 2px 8px; cursor: pointer; }
+        }
+        @media (max-width: 480px) {
+            .card { padding: 1.2rem; }
+            h1 { font-size: 1.4rem; margin-bottom: 1rem; }
+            .tab { font-size: 0.85rem; }
+            .campo input { padding: 0.7rem; padding-right: 4.5rem; font-size: 0.9rem; }
+            .toggle-password { font-size: 0.7rem; padding: 0.1rem 0.4rem; }
+            button[type="submit"] { padding: 0.7rem; }
+         }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>Finanzas App</h1>
+    <div class="tabs">
+        <div class="tab activo" id="tabLogin">Iniciar sesión</div>
+        <div class="tab" id="tabRegistro">Registrarse</div>
+    </div>
+
+    <form id="formLogin" class="formulario activo">
+        <div class="campo">
+            <input type="email" id="loginEmail" placeholder="Correo electrónico" required>
+        </div>
+        <div class="campo">
+            <input type="password" id="loginPass" placeholder="Contraseña" required>
+            <button type="button" class="toggle-password" data-target="loginPass">Mostrar</button>
+        </div>
+        <button type="submit">Entrar</button>
+        <div id="msgLogin" class="mensaje"></div>
+        <div class="link"><a href="#" id="irARegistroLink">¿Aún no tienes cuenta? Regístrate</a></div>
+    </form>
+
+    <form id="formRegistro" class="formulario">
+        <div class="campo"><input type="text" id="regNombre" placeholder="Nombre completo"></div>
+        <div class="campo"><input type="email" id="regEmail" placeholder="Correo electrónico" required></div>
+        <div class="campo">
+            <input type="password" id="regPass" placeholder="Contraseña" required>
+            <button type="button" class="toggle-password" data-target="regPass">Mostrar</button>
+        </div>
+        <button type="submit">Registrarme</button>
+        <div id="msgRegistro" class="mensaje"></div>
+        <div class="link"><a href="#" id="irALoginLink">¿Ya tienes cuenta? Inicia sesión</a></div>
+    </form>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+
+<script>
+    // ========== CONFIGURACIÓN DE FIREBASE (REEMPLAZAR CON TUS DATOS) ==========
+    const firebaseConfig = {
+      apiKey: "AIzaSyAQGGO46DgEFDmGLzYGRUQ32PsG-SwqX2o",
+      authDomain: "finlearn-910d3.firebaseapp.com",
+      projectId: "finlearn-910d3",
+      appId: "1:970842448924:web:38d0ebb17eda24652d6bd9"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.database();
+
+    auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(console.warn);
+
+    let toastTimeout = null;
+    function showToast(message, type = 'error', duration = 4000) {
+        const toast = document.getElementById('toastMessage');
+        toast.innerHTML = '';
+        toast.style.backgroundColor = type === 'success' ? '#10b981' : '#ef4444';
+        toast.appendChild(document.createTextNode(message));
+        const closeSpan = document.createElement('span');
+        closeSpan.textContent = '✕';
+        closeSpan.className = 'toast-close';
+        closeSpan.onclick = () => hideToast();
+        toast.appendChild(closeSpan);
+        toast.classList.add('show');
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => hideToast(), duration);
+    }
+    function hideToast() {
+        const toast = document.getElementById('toastMessage');
+        toast.classList.remove('show');
+        if (toastTimeout) clearTimeout(toastTimeout);
+    }
+    window.addEventListener('online', () => showToast('✅ Conexión restablecida', 'success', 3000));
+    window.addEventListener('offline', () => showToast('📡 Sin conexión a internet', 'error', 4000));
+    if (navigator.onLine === false) setTimeout(() => showToast('📡 Sin conexión a internet', 'error', 4000), 500);
+    let lastState = navigator.onLine;
+    setInterval(() => {
+        const currentState = navigator.onLine;
+        if (currentState !== lastState) {
+            lastState = currentState;
+            showToast(currentState ? '✅ Conexión restablecida' : '📡 Sin conexión a internet', currentState ? 'success' : 'error', 3000);
+        }
+    }, 2000);
+
+    // ========== ELEMENTOS DOM ==========
+    const tabLogin = document.getElementById('tabLogin');
+    const tabRegistro = document.getElementById('tabRegistro');
+    const formLogin = document.getElementById('formLogin');
+    const formRegistro = document.getElementById('formRegistro');
+    const irARegistro = document.getElementById('irARegistroLink');
+    const irALogin = document.getElementById('irALoginLink');
+
+    function mostrarLogin() {
+        tabLogin.classList.add('activo');
+        tabRegistro.classList.remove('activo');
+        formLogin.classList.add('activo');
+        formRegistro.classList.remove('activo');
+    }
+    function mostrarRegistro() {
+        tabRegistro.classList.add('activo');
+        tabLogin.classList.remove('activo');
+        formRegistro.classList.add('activo');
+        formLogin.classList.remove('activo');
+    }
+
+    irARegistro.addEventListener('click', (e) => { e.preventDefault(); mostrarRegistro(); });
+    irALogin.addEventListener('click', (e) => { e.preventDefault(); mostrarLogin(); });
+    tabLogin.onclick = mostrarLogin;
+    tabRegistro.onclick = mostrarRegistro;
+
+    // ========== MOSTRAR/OCULTAR CONTRASEÑA ==========
+    document.querySelectorAll('.toggle-password').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const input = document.getElementById(btn.getAttribute('data-target'));
+            if (input.type === 'password') {
+                input.type = 'text';
+                btn.textContent = 'Ocultar';
+            } else {
+                input.type = 'password';
+                btn.textContent = 'Mostrar';
+            }
+        });
+    });
+
+    // ========== REGISTRO (con guardado de uid) ==========
+    document.getElementById('formRegistro').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nombre = document.getElementById('regNombre').value.trim();
+        const email = document.getElementById('regEmail').value.trim();
+        const password = document.getElementById('regPass').value;
+        if (!email || !password) {
+            mostrarMsg('msgRegistro', 'Completa todos los campos', 'error');
+            return;
+        }
+        auth.createUserWithEmailAndPassword(email, password)
+            .then((userCredential) => {
+                const user = userCredential.user;
+                // Guardar en Realtime Database usando el uid
+                return db.ref('usuarios/' + user.uid).set({
+                    email: email,
+                    nombre: nombre || email.split('@')[0],
+                    fechaRegistro: Date.now()
+                });
+            })
+            .then(() => {
+                mostrarMsg('msgRegistro', '✅ Registro exitoso. ¡Ahora inicia sesión!', 'exito');
+                document.getElementById('regNombre').value = '';
+                document.getElementById('regEmail').value = '';
+                document.getElementById('regPass').value = '';
+                setTimeout(() => mostrarLogin(), 1500);
+            })
+            .catch((error) => {
+                let errorMessage = error.message;
+                if (error.code === 'auth/email-already-in-use') errorMessage = '⚠️ Este correo ya está registrado.';
+                mostrarMsg('msgRegistro', errorMessage, 'error');
+            });
+    });
+
+    // ========== LOGIN ==========
+    document.getElementById('formLogin').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('loginEmail').value.trim();
+        const password = document.getElementById('loginPass').value;
+        if (!email || !password) {
+            mostrarMsg('msgLogin', 'Completa todos los campos', 'error');
+            return;
+        }
+        auth.signInWithEmailAndPassword(email, password)
+            .then(() => {
+                mostrarMsg('msgLogin', '✅ Bienvenido, redirigiendo...', 'exito');
+                setTimeout(() => { window.location.href = 'principal.html'; }, 1000);
+            })
+            .catch((error) => {
+                let errorMessage = error.message;
+                if (error.code === 'auth/wrong-password') errorMessage = '❌ Contraseña incorrecta.';
+                if (error.code === 'auth/user-not-found') errorMessage = '❌ No hay una cuenta con este correo.';
+                mostrarMsg('msgLogin', errorMessage, 'error');
+            });
+    });
+
+    function mostrarMsg(elementId, texto, tipo) {
+        const div = document.getElementById(elementId);
+        div.textContent = texto;
+        div.className = 'mensaje ' + (tipo === 'error' ? 'error' : 'exito');
+        setTimeout(() => { div.textContent = ''; div.className = 'mensaje'; }, 3000);
+    }
+
+    // ========== REDIRECCIÓN SI YA HAY SESIÓN ACTIVA ==========
+    auth.onAuthStateChanged((user) => {
+        if (user && window.location.pathname.includes('index.html')) {
+            window.location.href = 'principal.html';
+        }
+    });
+</script>
+</body>
+</html>

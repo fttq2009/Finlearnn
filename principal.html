@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finlearn - Inicio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #e0e7ff 0%, #c7d2fe 50%, #a5b4fc 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 70px; /* Espacio para el menú inferior */
+        }
+        header {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 30;
+        }
+        header h1 {
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, #fff, #a5b4fc, #c084fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            flex: 1;
+            text-align: center;
+        }
+        main {
+            flex: 1;
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            width: 100%;
+        }
+        .bienvenida {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .bienvenida h2 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+        .bienvenida p {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        .bienvenida .usuario {
+            font-weight: bold;
+            color: #1abc9c;
+        }
+        .btn-sesion {
+            position: absolute;
+            top: 50%;
+            right: 1rem;
+            transform: translateY(-50%);
+            background-color: #1abc9c;
+            color: white;
+            border: none;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: background 0.3s;
+        }
+        .btn-sesion:hover {
+            background-color: #16a085;
+        }
+        .titulo-principal {
+            text-align: center;
+            font-size: 1.6rem;
+            margin: 1rem 0;
+            color: #2c3e50;
+            padding: 0 1rem;
+        }
+        main {
+            flex: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            width: 100%;
+        }
+        /* Estilos del acordeón */
+        .container {
+            width: 100%;
+            margin: 1rem auto;
+        }
+        .accordion {
+            margin: 0;
+            width: 100%;
+            max-width: 800px;
+        }
+        .accordion h1 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            color: #2c3e50;
+        }
+        input[type='checkbox'] {
+            display: none;
+        }
+        .accordion li {
+            list-style: none;
+            width: 100%;
+            padding: 0;
+            margin-bottom: 0.8rem;
+        }
+        .accordion li label {
+            display: flex;
+            align-items: center;
+            font-size: 1.1rem;
+            line-height: 1.3;
+            padding: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            position: relative;
+            background-color: cadetblue;
+            border-radius: 8px;
+            color: white;
+            transition: all 0.3s;
+        }
+        .accordion li label:hover {
+            background-color: #5a9e9e;
+        }
+        label::after {
+            content: '+';
+            position: absolute;
+            font-size: 1.6rem;
+            right: 1rem;
+            transition: transform 0.5s;
+            font-weight: bold;
+        }
+        .accordion .content {
+            text-align: left;
+            padding: 0 1rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, padding 0.5s ease;
+            line-height: 1.5;
+            background-color: white;
+            border-radius: 0 0 8px 8px;
+            margin-top: 0;
+        }
+        .accordion .content p {
+            margin: 0;
+            color: #333;
+            font-size: 0.95rem;
+        }
+        input[type='checkbox']:checked ~ .content {
+            max-height: 500px;
+            padding: 1rem;
+        }
+        input[type='checkbox']:checked ~ label::after {
+            transform: rotate(135deg);
+        }
+        /* Efecto al presionar el botón (clic sostenido) */
+        .menu-inferior {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 10px 0;
+            border-top: 1px solid rgba(139, 92, 246, 0.3);
+            z-index: 1000;
+        }
+        .menu-inferior a {
+            color: #4c1d95;
+            text-decoration: none;
+            font-size: 1rem;
+            padding: 8px 16px;
+            border-radius: 2rem;
+            font-weight: 600;
+            transition: all 0.5s ease;
+            margin: 0 5px;
+            border: ;
+        }
+        .menu-inferior a.activo {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+        }
+        .menu-inferior a:hover {
+            transition: all 0.25 ease;
+            color: darkblue; 
+        }
+          /* Media Queries para móviles */
+          @media (max-width: 600px) {
+            header {
+                padding: 0.8rem;
+            }
+            header h1 {
+                font-size: 1.2rem;
+            }
+            .btn-sesion {
+                font-size: 0.7rem;
+                padding: 0.3rem 0.8rem;
+                right: 0.8rem;
+            }
+            .titulo-principal {
+                font-size: 1.3rem;
+                margin: 0.8rem 0;
+            }
+            .accordion h1 {
+                font-size: 1.4rem;
+                margin-bottom: 1rem;
+            }
+            .accordion li label {
+                font-size: 0.95rem;
+                padding: 0.8rem;
+            }
+            label::after {
+                font-size: 1.3rem;
+                right: 0.8rem;
+            }
+            .accordion .content p {
+                font-size: 0.85rem;
+            }
+            input[type='checkbox']:checked ~ .content {
+                padding: 0.8rem;
+            }
+            .menu-inferior a {
+                font-size: 0.7rem;
+                padding: 5px 6px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .menu-inferior a {
+                font-size: 0.65rem;
+                padding: 4px 4px;
+            }
+            .accordion li label {
+                font-size: 0.85rem;
+                padding: 0.7rem;
+            }
+            .accordion .content p {
+                font-size: 0.8rem;
+            }
+            .titulo-principal {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .menu-inferior a {
+                font-size: 0.6rem;
+                padding: 4px 3px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Finanzas Personales</h1>
+    </header>
+    <main>
+        <h1 class="titulo-principal"> USO DE LAS FINANZAS Y SABER COMO USAR EL DINERO</h1>
+
+        <div class="container">
+            <ul class="accordion">
+                <h1> Tips para el uso de finanzas</h1>
+                <li>
+                    <input type="checkbox" id="primero">
+                    <label for="primero"> Tip 1: Presupuesto básico</label>
+                    <div class="content">
+                        <p>Para un buen uso de las finanzas personales, es fundamental elaborar un presupuesto mensual detallado que registre ingresos y egresos, permitiendo ahorrar al menos el 20% de los ingresos y crear un fondo de emergencia. Prioriza necesidades sobre deseos, controla el uso de tarjetas de crédito y automatiza pagos para evitar deudas difíciles.</p>
+                    </div>
+                </li>
+
+                <li>
+                    <input type="checkbox" id="segundo">
+                    <label for="segundo"> Tip 2: Presupuesto mensual detallado</label>
+                    <div class="content">
+                        <p>Registra todos los gastos (incluidos gastos hormiga) usando aplicaciones o hojas de cálculo para saber a dónde va el dinero. Un presupuesto mensual es un plan financiero que detalla tus ingresos y gastos previstos durante un mes, permitiéndote organizar tu dinero, controlar el consumo y asegurar el ahorro. Funciona como una radiografía financiera para evitar deudas, tomar decisiones conscientes y alcanzar metas económicas al saber exactamente a dónde va cada peso.</p>
+                    </div>
+                </li>
+
+                <li>
+                    <input type="checkbox" id="tercero">
+                    <label for="tercero"> Tip 3: Ahorro e inversión</label>
+                    <div class="content">
+                        <p>Trata el ahorro como un gasto fijo y destina al menos el 20% de tus ingresos a un fondo de emergencia para imprevistos (3-6 meses de gastos). La diferencia entre ahorro e inversión es la rentabilidad que la inversión genera, pues el ahorro es un método para contar con fondos. Ahorrar se conoce como guardar dinero del presente para gastar en el futuro.</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </main>
+
+    <!-- Menú inferior -->
+    <nav class="menu-inferior">
+        <a href="principal.html" class="activo"> Consejos</a>
+        <a href="blog2.0.html"> blog</a>
+        <a href="graficos.html"> Calculadora</a>
+        <a href="perfil.html" >Perfil</a>
+    </nav>
+    <script>
+        // Mostrar el usuario que inició sesión
+        auth.onAuthStateChanged((user) => {
+            if (user) {
+                const usuarioDisplay = document.getElementById('usuarioDisplay');
+                if(usuarioDisplay) usuarioDisplay.textContent = user.email;
+            }    else {
+                window.location.href ='index.html';
+            }
+        });
+
+        // Opcional: marcar el enlace activo según la página actual
+        const enlaces = document.querySelectorAll('.menu-inferior a');
+        const rutaActual = window.location.pathname.split('/').pop(); // nombre del archivo actual
+        enlaces.forEach(enlace => {
+            const href = enlace.getAttribute('href');
+            if (href === rutaActual) {
+                enlace.classList.add('activo');
+            }
+        });
+    </script>
+</body>
+</html>

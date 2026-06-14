@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Gastos</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <header>
+        <h1>Calculadora</h1>
+    </header>
+    
+    <main class="contenedor">
+        <section class="seccion-form">
+            <h2>Registrar nuevo gasto</h2>
+            <form id="formGasto">
+                <div class="campo">
+                    <label for="fecha">Fecha:</label>
+                    <input type="date" id="fecha" required>
+                </div>
+
+                <div class="campo">
+                    <label for="categoria">Categoría:</label>
+                    <input type="text" id="categoria" placeholder="Ej: Comida, Transporte" required>
+                </div>
+
+                <div class="campo">
+                    <label for="monto">Monto ($):</label>
+                    <input type="number" id="monto" step="0.01" min="0" required>
+                </div>
+
+                <button type="submit" class="btn-principal">Guardar gastos</button>
+            </form>
+        </section>
+
+        <section class="filtros">
+            <h2>Filtrar por periodo</h2>
+            <div class="botones-filtros">
+                <button id="filtroHoy">Hoy</button>
+                <button id="filtroMes">Mes</button>
+                <button id="filtroAnio">Año</button>
+                <button id="filtroTodos">Todos</button>
+            </div>
+        </section>
+        
+        <section class="tabla-contenedor">
+            <h2>Lista de gastos</h2>
+            <table id="tablaGastos">
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Categoría</th>
+                        <th>Monto</th>
+                    </tr>
+                </thead>
+                <tbody id="cuerpoTabla"></tbody>
+            </table>
+        </section>
+
+        <section class="grafica-contenedor">
+            <h2>Gastos por categoría</h2>
+            <div class="canvas-wrapper">
+                <canvas id="miGrafica"></canvas>
+            </div>
+        </section>
+        <section class="seccion-consejos">
+            <h2>Consejo de ahorro inteligente</h2>
+            <button id="btnConsejoIA" class="btn-consejo">Obtener consejo con IA</button>
+            <div id="contenedorConsejos" class="contenedor-consejos">
+
+            </div>
+        </section>
+    </main>
+
+    <nav class="menu-inferior">
+        <a href="principal.html">Consejos</a>
+        <a href="blog2.0.html">Blog</a>
+        <a href="graficos.html" class="activo">Calculadora</a>
+        <a href="perfil.html">Mi Perfil</a>
+    </nav>
+
+    <div id="toastMessage" class="toast"></div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="javas.js"></script>
+
+</body>
+</html>
